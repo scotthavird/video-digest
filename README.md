@@ -1,7 +1,7 @@
 # video-digest
 
 [![CI](https://github.com/scotthavird/video-digest/actions/workflows/ci.yml/badge.svg)](https://github.com/scotthavird/video-digest/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/video-digest)](https://pypi.org/project/video-digest/)
+[![PyPI](https://img.shields.io/pypi/v/video-digest-cli)](https://pypi.org/project/video-digest-cli/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/scotthavird/video-digest/blob/main/LICENSE)
 
 Agents can't watch video. `video-digest` turns a screen recording, bug repro, demo or talk into
@@ -23,9 +23,9 @@ From a real bug repro, a React app's error overlay:
 ## Quick start
 
 ```bash
-pip install 'video-digest[mcp]'              # or: uvx video-digest bug.mov
+pip install 'video-digest-cli[mcp]'              # or: uvx --from video-digest-cli video-digest bug.mov
 video-digest bug.mov --print                 # Markdown timeline to stdout
-claude mcp add video-digest -- uvx --from 'video-digest[mcp]' video-digest-mcp   # Claude Code
+claude mcp add video-digest -- uvx --from 'video-digest-cli[mcp]' video-digest-mcp   # Claude Code
 ```
 
 ## What it does
@@ -49,10 +49,10 @@ Output in `-o out/`:
 
 ## Install
 
-Needs Python ≥ 3.10. ffmpeg is recommended (faster decoding and seeking); without it, OpenCV decodes.
+The PyPI package is `video-digest-cli`; it installs the `video-digest` and `video-digest-mcp` commands. Needs Python ≥ 3.10. ffmpeg is recommended (faster decoding and seeking); without it, OpenCV decodes.
 
 ```bash
-pip install 'video-digest[mcp]'                     # + '[vision]' on macOS for Apple's OCR
+pip install 'video-digest-cli[mcp]'                     # + '[vision]' on macOS for Apple's OCR
 brew install ffmpeg tesseract                        # optional, but recommended
 ```
 
@@ -69,7 +69,7 @@ video-digest flow.mov --fps 15 --settle 0.5 --sensitivity 2   # catch smaller / 
 
 ```bash
 claude mcp add video-digest -- video-digest-mcp            # if installed with pip
-claude mcp add video-digest -- uvx --from 'video-digest[mcp]' video-digest-mcp   # nothing to install
+claude mcp add video-digest -- uvx --from 'video-digest-cli[mcp]' video-digest-mcp   # nothing to install
 ```
 
 Other MCP clients: run `video-digest-mcp` as a stdio server.

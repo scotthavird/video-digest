@@ -58,7 +58,7 @@ def whisper_available() -> bool:
 
 
 def transcribe(video_path: str, model: str = "base") -> list[Cue]:
-    """Local transcription with faster-whisper (pip install 'video-digest[whisper]')."""
+    """Local transcription with faster-whisper (pip install 'video-digest-cli[whisper]')."""
     from faster_whisper import WhisperModel
 
     if not shutil.which("ffmpeg"):
