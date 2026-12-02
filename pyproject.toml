@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "video-digest"
+name = "video-digest-cli"
 version = "0.1.0"
 description = "Turn a screen recording into a digest an LLM can read in one pass: change-detected key frames, transient states, inferred clicks, OCR and a Markdown timeline. Runs locally."
 readme = "README.md"
