@@ -24,7 +24,7 @@ except ImportError:
     try:  # mcp 1.x
         from mcp.server.fastmcp import FastMCP as _Server, Image
     except ImportError as e:  # pragma: no cover
-        raise SystemExit("the MCP server needs the mcp extra: pip install 'video-digest-cli[mcp]'") from e
+        raise SystemExit("the MCP server needs the mcp package: pip install -U video-digest-cli") from e
 
 mcp = _Server("video-digest")
 CACHE = Path(os.environ.get("VIDEO_DIGEST_CACHE", Path.home() / ".cache" / "video-digest"))

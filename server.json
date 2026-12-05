@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.scotthavird/video-digest",
+  "title": "video-digest",
+  "description": "Let agents watch a local screen recording: key frames, transient states, clicks, OCR, timeline.",
+  "repository": {
+    "url": "https://github.com/scotthavird/video-digest",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/scotthavird/video-digest",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "video-digest-cli",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

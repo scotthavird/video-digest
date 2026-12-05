@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "video-digest-cli"
-version = "0.1.0"
+version = "0.1.1"
 description = "Turn a screen recording into a digest an LLM can read in one pass: change-detected key frames, transient states, inferred clicks, OCR and a Markdown timeline. Runs locally."
 readme = "README.md"
 license = "MIT"
@@ -22,7 +22,7 @@ classifiers = [
     "Topic :: Multimedia :: Video",
     "Topic :: Software Development :: Debuggers",
 ]
-dependencies = ["opencv-python-headless>=4.8", "numpy>=1.24"]
+dependencies = ["opencv-python-headless>=4.8", "numpy>=1.24", "mcp>=1.2"]
 
 [project.urls]
 Homepage = "https://github.com/scotthavird/video-digest"
@@ -30,7 +30,7 @@ Issues = "https://github.com/scotthavird/video-digest/issues"
 "Hosted API" = "https://contentindexer.com"
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.2"]
+mcp = []  # kept so existing 'video-digest-cli[mcp]' installs work; mcp is a core dependency since 0.1.1
 vision = ["pyobjc-framework-Vision>=10; sys_platform == 'darwin'"]
 whisper = ["faster-whisper>=1.0"]
 dev = ["pytest>=7"]
@@ -38,6 +38,8 @@ dev = ["pytest>=7"]
 [project.scripts]
 video-digest = "video_digest.cli:main"
 video-digest-mcp = "video_digest.mcp_server:main"
+# `uvx video-digest-cli` (how MCP Registry clients launch PyPI servers) runs the MCP server.
+video-digest-cli = "video_digest.mcp_server:main"
 
 [tool.setuptools]
 packages = ["video_digest"]

@@ -1,5 +1,7 @@
 # video-digest
 
+<!-- mcp-name: io.github.scotthavird/video-digest -->
+
 [![CI](https://github.com/scotthavird/video-digest/actions/workflows/ci.yml/badge.svg)](https://github.com/scotthavird/video-digest/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/video-digest-cli)](https://pypi.org/project/video-digest-cli/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/scotthavird/video-digest/blob/main/LICENSE)
@@ -23,9 +25,9 @@ From a real bug repro, a React app's error overlay:
 ## Quick start
 
 ```bash
-pip install 'video-digest-cli[mcp]'              # or: uvx --from video-digest-cli video-digest bug.mov
+pip install video-digest-cli                  # or: uvx --from video-digest-cli video-digest bug.mov
 video-digest bug.mov --print                 # Markdown timeline to stdout
-claude mcp add video-digest -- uvx --from 'video-digest-cli[mcp]' video-digest-mcp   # Claude Code
+claude mcp add video-digest -- uvx video-digest-cli   # Claude Code
 ```
 
 ## What it does
@@ -49,10 +51,10 @@ Output in `-o out/`:
 
 ## Install
 
-The PyPI package is `video-digest-cli`; it installs the `video-digest` and `video-digest-mcp` commands. Needs Python ≥ 3.10. ffmpeg is recommended (faster decoding and seeking); without it, OpenCV decodes.
+The PyPI package is `video-digest-cli`; it installs the `video-digest` command and the MCP server as `video-digest-mcp` (also `video-digest-cli`, so `uvx video-digest-cli` starts it). Needs Python ≥ 3.10. ffmpeg is recommended (faster decoding and seeking); without it, OpenCV decodes.
 
 ```bash
-pip install 'video-digest-cli[mcp]'                     # + '[vision]' on macOS for Apple's OCR
+pip install video-digest-cli                            # + '[vision]' on macOS for Apple's OCR
 brew install ffmpeg tesseract                        # optional, but recommended
 ```
 
@@ -69,10 +71,11 @@ video-digest flow.mov --fps 15 --settle 0.5 --sensitivity 2   # catch smaller / 
 
 ```bash
 claude mcp add video-digest -- video-digest-mcp            # if installed with pip
-claude mcp add video-digest -- uvx --from 'video-digest-cli[mcp]' video-digest-mcp   # nothing to install
+claude mcp add video-digest -- uvx video-digest-cli          # nothing to install
 ```
 
-Other MCP clients: run `video-digest-mcp` as a stdio server.
+Other MCP clients: run `video-digest-mcp` (or `uvx video-digest-cli`) as a stdio server. It's listed in the
+[official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.scotthavird/video-digest) as `io.github.scotthavird/video-digest`.
 
 Tools:
 - `watch_video(path, budget=12, transcript=None, include_images=True)` returns the timeline and the key frame images in one tool result. Results are cached in `~/.cache/video-digest` by file and budget.
